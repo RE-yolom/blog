@@ -145,12 +145,13 @@ const sendMessage = async () => {
   right: 0;
   background: white;
   box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
-  transition: all 0.3s ease;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   z-index: 1000;
 }
 
 .chat-box.expanded {
   height: 400px;
+  box-shadow: 0 -5px 25px rgba(0, 0, 0, 0.15);
 }
 
 .chat-header {
@@ -158,10 +159,15 @@ const sendMessage = async () => {
   justify-content: space-between;
   align-items: center;
   padding: 12px 20px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
   color: white;
   cursor: pointer;
   user-select: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.chat-header:hover {
+  background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
 }
 
 .chat-title {
@@ -177,6 +183,12 @@ const sendMessage = async () => {
   height: calc(400px - 45px);
   display: flex;
   flex-direction: column;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .messages-container {
@@ -191,6 +203,18 @@ const sendMessage = async () => {
   gap: 12px;
   margin-bottom: 16px;
   max-width: 80%;
+  animation: messageSlideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes messageSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .message.user {
@@ -211,7 +235,7 @@ const sendMessage = async () => {
 }
 
 .message.user .message-body {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
   color: white;
 }
 
@@ -244,17 +268,17 @@ const sendMessage = async () => {
 .source-link {
   display: inline-block;
   font-size: 12px;
-  color: #667eea;
+  color: #3b82f6;
   text-decoration: none;
   margin-right: 8px;
   padding: 2px 8px;
-  background: rgba(102, 126, 234, 0.1);
+  background: rgba(59, 130, 246, 0.1);
   border-radius: 4px;
   transition: all 0.2s;
 }
 
 .source-link:hover {
-  background: rgba(102, 126, 234, 0.2);
+  background: rgba(59, 130, 246, 0.2);
 }
 
 .input-area {
@@ -276,7 +300,7 @@ const sendMessage = async () => {
 }
 
 .input-area input:focus {
-  border-color: #667eea;
+  border-color: #3b82f6;
 }
 
 .input-area input:disabled {
@@ -285,17 +309,18 @@ const sendMessage = async () => {
 
 .input-area button {
   padding: 10px 24px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
   color: white;
   border: none;
   border-radius: 20px;
   font-size: 14px;
   cursor: pointer;
-  transition: opacity 0.2s;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .input-area button:hover:not(:disabled) {
-  opacity: 0.9;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
 }
 
 .input-area button:disabled {
