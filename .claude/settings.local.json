@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Users/Administrator/Desktop/**)",
+      "Read(//c/Users/Administrator/**)",
+      "Read(//c/Program Files/**)"
+    ]
+  }
+}
