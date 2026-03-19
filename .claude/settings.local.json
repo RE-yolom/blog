@@ -3,7 +3,9 @@
     "allow": [
       "Read(//c/Users/Administrator/Desktop/**)",
       "Read(//c/Users/Administrator/**)",
-      "Read(//c/Program Files/**)"
+      "Read(//c/Program Files/**)",
+      "Bash(netstat -ano)",
+      "Bash(findstr :8080)"
     ]
   }
 }
