@@ -1,16 +1,19 @@
 import os
 from dotenv import load_dotenv
+from pathlib import Path
 
-load_dotenv()
+# 加载 .env 文件（使用绝对路径）
+env_path = Path(__file__).parent / '.env'
+load_dotenv(dotenv_path=env_path)
 
 class Config:
-    # 数据库配置
-    DATABASE_URL = os.getenv('DATABASE_URL', 'postgresql://user:pass@localhost:5432/blog')
+    # 数据库配置（使用 SQLite 无需 Docker）
+    DATABASE_URL = os.getenv('DATABASE_URL', 'sqlite:///blog.db')
     SQLALCHEMY_DATABASE_URI = DATABASE_URL
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
-    # Redis 配置
-    REDIS_URL = os.getenv('REDIS_URL', 'redis://localhost:6379')
+    # Redis 配置（可选，没有则禁用）
+    REDIS_URL = os.getenv('REDIS_URL', None)
 
     # ChromaDB 配置
     CHROMA_PERSIST_PATH = os.getenv('CHROMA_PERSIST_PATH', './chroma_db')

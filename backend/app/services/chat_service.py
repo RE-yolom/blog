@@ -1,29 +1,44 @@
 from app.services.rag_service import RAGService
 from app.utils.llm import LLMClient
+import sys
 
 class ChatService:
     def __init__(self):
-        self.rag = RAGService()
+        try:
+            self.rag = RAGService()
+            self.rag_available = True
+        except Exception as e:
+            print(f"RAG 服务初始化失败：{e}，将使用纯 LLM 模式")
+            self.rag = None
+            self.rag_available = False
+
+        sys.stdout.write("ChatService: 初始化 LLMClient...\n")
+        sys.stdout.flush()
         self.llm = LLMClient()
+        sys.stdout.write(f"ChatService: LLMClient 初始化完成，api_key={self.llm.api_key[:10] if self.llm.api_key else 'None'}...\n")
+        sys.stdout.flush()
 
     def chat(self, message: str, session_id: str = 'default', rag_enabled: bool = True):
         """处理聊天请求"""
         context = ""
         sources = []
 
-        # RAG 检索增强
-        if rag_enabled:
-            search_results = self.rag.search(message, top_k=3)
-            if search_results:
-                context = self._build_context(search_results)
-                sources = [
-                    {
-                        "article_id": r.get("metadata", {}).get("article_id", ""),
-                        "title": r.get("metadata", {}).get("title", "未命名文章"),
-                        "similarity": 1 - (r.get("distance") or 0)
-                    }
-                    for r in search_results
-                ]
+        # RAG 检索增强（如果可用）
+        if rag_enabled and self.rag_available:
+            try:
+                search_results = self.rag.search(message, top_k=3)
+                if search_results:
+                    context = self._build_context(search_results)
+                    sources = [
+                        {
+                            "article_id": r.get("metadata", {}).get("article_id", ""),
+                            "title": r.get("metadata", {}).get("title", "未命名文章"),
+                            "similarity": 1 - (r.get("distance") or 0)
+                        }
+                        for r in search_results
+                    ]
+            except Exception as e:
+                print(f"RAG 搜索失败：{e}，使用纯 LLM 模式")
 
         # 获取历史对话（简化版本，实际应使用 Redis 存储）
         history = self._get_history(session_id)

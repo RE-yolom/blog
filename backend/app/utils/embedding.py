@@ -1,4 +1,5 @@
 from sentence_transformers import SentenceTransformer
+import os
 
 class EmbeddingService:
     _instance = None
@@ -11,6 +12,8 @@ class EmbeddingService:
 
     def __init__(self):
         if self._model is None:
+            # 设置国内镜像源
+            os.environ['HF_ENDPOINT'] = 'https://hf-mirror.com'
             # 使用支持中文的模型
             self._model = SentenceTransformer('shibing624/text2vec-base-chinese')
 
