@@ -152,6 +152,7 @@ const openSource = () => {
     opacity: 0;
     transform: translateY(50px) scale(0.95);
   }
+
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -169,13 +170,16 @@ const openSource = () => {
     opacity: 0;
     transform: scale(0.3);
   }
+
   50% {
     opacity: 1;
     transform: scale(1.08);
   }
+
   70% {
     transform: scale(0.9);
   }
+
   100% {
     transform: scale(1);
   }
@@ -231,17 +235,32 @@ const openSource = () => {
   animation: fadeInRight 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
-.features li:nth-child(1) { animation-delay: 0.1s; }
-.features li:nth-child(2) { animation-delay: 0.2s; }
-.features li:nth-child(3) { animation-delay: 0.3s; }
-.features li:nth-child(4) { animation-delay: 0.4s; }
-.features li:nth-child(5) { animation-delay: 0.5s; }
+.features li:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.features li:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.features li:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.features li:nth-child(4) {
+  animation-delay: 0.4s;
+}
+
+.features li:nth-child(5) {
+  animation-delay: 0.5s;
+}
 
 @keyframes fadeInRight {
   from {
     opacity: 0;
     transform: translateX(-20px);
   }
+
   to {
     opacity: 1;
     transform: translateX(0);

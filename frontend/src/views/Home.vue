@@ -11,12 +11,7 @@
 
       <!-- 项目列表 -->
       <div class="projects">
-        <div
-          class="project-card"
-          v-for="project in projects"
-          :key="project.id"
-          @click="goToProject(project.id)"
-        >
+        <div class="project-card" v-for="project in projects" :key="project.id" @click="goToProject(project.id)">
           <div class="project-icon">{{ project.icon }}</div>
           <h3 class="project-name">{{ project.name }}</h3>
           <p class="project-desc">{{ project.description }}</p>
@@ -39,14 +34,14 @@ const router = useRouter()
 const projects = ref([
   {
     id: 'library',
-    name: '图书馆管理',
-    description: '智能化的图书借阅管理系统',
+    name: '图书馆订座管理系统',
+    description: '第一次由vibe coding开发',
     icon: '📚'
   },
   {
     id: 'ai-service',
-    name: 'AI 客服',
-    description: '24 小时在线智能客服系统',
+    name: 'AI 智能客服',
+    description: '搭载rag的AI智能客服',
     icon: '🤖'
   },
   {
@@ -119,6 +114,7 @@ const goToProject = (id: string) => {
     opacity: 0;
     transform: translateY(-30px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -156,6 +152,7 @@ const goToProject = (id: string) => {
     opacity: 0;
     transform: translateY(40px) scale(0.9);
   }
+
   to {
     opacity: 1;
     transform: translateY(0) scale(1);

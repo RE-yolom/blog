@@ -11,7 +11,7 @@
         <div class="content">
           <p>你好！欢迎来到我的个人博客。</p>
 
-          <p>我是一名热爱技术的开发者，专注于前端开发和人工智能应用。</p>
+          <p>我是一名热爱技术的开发者，专注于AI应用开发。</p>
 
           <div class="skills">
             <h3>技术栈</h3>
@@ -24,8 +24,8 @@
 
           <div class="contact">
             <h3>联系方式</h3>
-            <p>📧 Email: example@email.com</p>
-            <p>🐙 GitHub: @yourname</p>
+            <p>📧 Email: 381223724@qq.com</p>
+            <p>🐙 GitHub: @RE-ylom</p>
           </div>
         </div>
       </div>
@@ -103,6 +103,7 @@ const skills = ref([
     opacity: 0;
     transform: translateY(50px) scale(0.95);
   }
+
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
