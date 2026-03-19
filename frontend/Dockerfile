@@ -1,4 +1,4 @@
-FROM node:18-alpine as build
+FROM docker.io/library/node:18-alpine as build
 
 WORKDIR /app
 
@@ -6,7 +6,7 @@ COPY package*.json ./
 RUN npm install
 
 COPY . .
-RUN npm run build
+RUN npm run build-only
 
 FROM nginx:alpine
 
