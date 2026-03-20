@@ -20,12 +20,11 @@
         </div>
 
         <div class="actions">
-          <el-button type="primary" size="large" @click="openDemo">
-            查看演示
-          </el-button>
-          <el-button size="large" @click="openSource">
-            源代码
-          </el-button>
+          <a :href="projectInfo.github" target="_blank" class="action-link">
+            <el-button type="primary" size="large">
+              源代码 & 效果演示
+            </el-button>
+          </a>
         </div>
       </div>
     </main>
@@ -41,30 +40,33 @@ import ChatBox from '@/components/ChatBox.vue'
 
 const route = useRoute()
 
-const projects: Record<string, { name: string; description: string; icon: string; features: string[] }> = {
+const projects: Record<string, { name: string; description: string; icon: string; features: string[]; github: string }> = {
   'library': {
-    name: '图书馆管理系统',
-    description: '一个功能完善的智能化图书借阅管理系统，支持图书检索、借阅管理、逾期提醒等功能。',
+    name: '图书馆座位预订系统',
+    description: '一个基于 Vue 3 和 FastAPI 的全栈图书馆座位预订系统。',
     icon: '📚',
     features: [
-      '图书分类管理与检索',
-      '借阅记录追踪',
-      '逾期自动提醒',
-      '数据统计分析',
-      '用户权限管理'
-    ]
+      '前端：Vue 3 + Vue Router + Pinia + Element Plus + Axios + Vite',
+      '后端：Python + FastAPI + SQLAlchemy + SQLite + Pydantic + python-jose (JWT)',
+      '用户认证：登录/注册，JWT 令牌验证',
+      '可视化选座：座位地图展示，实时状态显示',
+      '座位管理：三种状态（可选/已预订/维护中）',
+      '预订管理：时间段选择、查看我的预订、取消预订',
+      '管理员功能：座位状态管理'
+    ],
+    github: 'https://github.com/RE-yolom/library-seat-system'
   },
   'ai-service': {
-    name: 'AI 客服系统',
-    description: '基于 RAG 技术的 24 小时在线智能客服，能够快速响应用户问题，提供精准解答。',
+    name: 'AI 智能客服系统',
+    description: '基于 RAG（检索增强生成）技术的 AI 智能客服系统，结合企业自有知识库和阿里云大模型，提供智能问答服务。',
     icon: '🤖',
     features: [
-      '自然语言理解',
-      '智能问答匹配',
-      '多轮对话支持',
-      '知识库自学习',
-      '人工客服转接'
-    ]
+      '智能对话：用户提问 → 向量检索 → 重排序 → LLM 生成回答，支持多轮对话上下文',
+      '知识库管理：支持 TXT、Markdown、PDF、Word、Excel，自动分片 (512 字符/片，重叠 50 字符)',
+      'RAG 检索流程：1. ChromaDB 向量检索 (召回 Top 20) → 2. CrossEncoder 重排序 (精排 Top 3) → 3. Qwen-Turbo 生成回答',
+      '向量化：自动 embedding 存入 ChromaDB'
+    ],
+    github: 'https://github.com/RE-yolom/agentai'
   },
   'blog': {
     name: '个人博客平台',
@@ -76,7 +78,8 @@ const projects: Record<string, { name: string; description: string; icon: string
       '评论互动系统',
       'SEO 优化',
       '响应式设计'
-    ]
+    ],
+    github: '#'
   }
 }
 
@@ -84,14 +87,6 @@ const projectInfo = computed(() => {
   const id = route.params.id as string
   return projects[id] || projects['blog']
 })
-
-const openDemo = () => {
-  alert('演示功能开发中...')
-}
-
-const openSource = () => {
-  alert('源代码功能开发中...')
-}
 </script>
 
 <style scoped>
@@ -271,6 +266,10 @@ const openSource = () => {
   display: flex;
   gap: 16px;
   justify-content: center;
+}
+
+.actions .action-link {
+  text-decoration: none;
 }
 
 .actions .el-button {
